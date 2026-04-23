@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gallery - Hotel RamaKrishna</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .nav-bar { 
+            text-align: center; 
+            background-color: #1a237e; 
+            padding: 10px; 
+            position: relative; 
+            z-index: 1000; 
+        }
+        .nav-bar a { 
+            color: white; 
+            margin: 0 15px; 
+            text-decoration: none; 
+            display: inline-block; 
+        }
+        .dropdown { 
+            display: inline-block; 
+            position: relative; 
+        }
+        .dropdown-content { 
+            display: none; 
+            position: absolute; 
+            background-color: #f9f9f9; 
+            min-width: 180px; 
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); 
+            z-index: 1; 
+            text-align: left; 
+        }
+        .dropdown-content a { 
+            color: #1a237e !important; 
+            padding: 12px 16px; 
+            display: block; 
+            margin: 0; 
+            border-bottom: 1px solid #ddd; 
+        }
+        .dropdown-content a:hover { background-color: #f1f1f1; }
+        .dropdown:hover .dropdown-content { display: block; }
+        .gallery-content {
+            width: 80%;
+            margin: 20px auto;
+            text-align: center;
+        }
+        .room-section {
+            margin-bottom: 50px;
+        }
+        .room-section img {
+            width: 100%;
+            max-width: 700px; 
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .room-section h2 {
+            color: #1a237e;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1 align="center">Hotel RamaKrishna Gallery</h1><hr>
+
+    <div class="nav-bar">
+        <a href="Home.html">Home</a>
+        <div class="dropdown">
+            <a href="Booking.html">Booking &#9662;</a>
+            <div class="dropdown-content">
+                <a href="Standard.html">Standard Room</a>
+                <a href="Deluxe.html">Deluxe Room</a>
+                <a href="Minisuite.html">Mini Suite</a>
+                <a href="Suite.html">Suite</a>
+            </div>
+        </div>
+        <a href="Gallery.html">Gallery</a>
+        <a href="About.html">About Us</a>
+    </div>
+
+    <div class="gallery-content">
+        <div class="room-section">
+            <img src="Deluxe.jpeg" alt="Deluxe Room">
+            <h2>Deluxe Room</h2>
+            <p>Spacious comfort with premium views—a hallmark of our hospitality.</p>
+        </div>
+        
+        <hr style="width: 50%; margin: 40px auto;"> <div class="room-section">
+            <img src="Minisuite.jpeg" alt="Mini Suite">
+            <h2>Mini Suite</h2>
+            <p>Elegant living with a dedicated sitting area for a premium feel.</p>
+        </div>
+
+        <hr style="width: 50%; margin: 40px auto;"> 
+
+        <div class="room-section">
+            <img src="Standard.jpeg" alt="Standard Room">
+            <h2>Standard Room</h2>
+            <p>Modern essentials perfect for a budget-friendly stay.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <hr>
+        <p align="center">&copy; 2026 Hotel RamaKrishna Management System</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+body {
+    background-color: #eef5ff;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #1a237e;
+}
+
+.tagline {
+    text-align: center;
+    font-size: 18px;
+    color: #333;
+}
+
+ul {
+    width: 70%;
+    margin: auto;
+    font-size: 16px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 14px;
+    color: #444;
+}
+
+input[type="submit"], input[type="reset"] {
+    padding: 8px 15px;
+    font-size: 14px;
+}

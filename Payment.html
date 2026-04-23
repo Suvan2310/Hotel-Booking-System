@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Gateway - Hotel RamaKrishna</title>
+    <script src="Script.js">
+    </script>
+</head>
+<body bgcolor="#f4f4f4">
+    <center>
+        <h1>Payment Gateway</h1>
+        <hr> <div id="upi-section">
+            <h3>Option 1: UPI PAYMENT</h3>
+            <p>Scan the QR Code to Pay</p>
+            <img src="QR.jpeg" alt="Scan to Pay" width="200" height="200">
+        </div>
+        <br><hr><br>
+        <div id="card-section">
+            <h3>Option 2: Secure Card Payment</h3>
+            <form onsubmit="processPayment(event)">
+                <table border="0">
+                    <tr>
+                        <td>Name on Card:</td>
+                        <td><input type="text" id="cardName" required></td>
+                    </tr>
+                    <tr>
+                        <td>Card Number:</td>
+                        <td><input type="text" id="cardNumber" maxlength="16" required></td>
+                    </tr>
+                    <tr>
+                        <td>Expiry (MM/YY):</td>
+                        <td><input type="text" maxlength="5" size="5" required></td>
+                    </tr>
+                    <tr>
+                        <td>CVV:</td>
+                        <td><input type="password" maxlength="3" size="3" required></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center">
+                            <br>
+                            <button type="submit">
+                                Confirm & Pay Now
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        <br>
+        <a href="Bookingportal.html">Return to Booking Portal</a>
+        <br><br>
+        <hr>
+        <p>&copy; 2026 Hotel RamaKrishna Management System</p>
+    </center>
+</body>
+</html>

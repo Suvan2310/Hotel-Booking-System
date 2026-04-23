@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Page - Hotel RamaKrishna</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        h2 {
+            color: #003366;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .nav-bar {
+            text-align: center;
+            background-color: #1a237e;
+            padding: 10px;
+        }
+        .nav-bar a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        .table-container {
+            width: 90%;
+            margin: 20px auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: transparent; 
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 12px;
+            text-align: center;
+            background-color: transparent; 
+        }
+        img {
+            display: block;
+            margin: 0 auto;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <h1 align="center">Room Booking Service</h1><hr>
+    <div class="nav-bar">
+        <a href="Home.html">Home</a>
+        <a href="Booking.html">Booking</a>
+        <a href="Gallery.html">Gallery</a>
+        <a href="About.html">About Us</a>
+    </div>
+    <div class="table-container">
+        <h2>Available Rooms</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Room Type</th>
+                    <th>Room View (Click to View)</th>
+                    <th>Persons</th>
+                    <th>Price (INR)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Standard</td>
+                    <td>
+                        <a href="Standard.html">
+                            <img src="Standard.jpeg" height="150" width="300" alt="Standard Room">
+                        </a>
+                    </td>
+                    <td>Two</td>
+                    <td>1500</td>
+                </tr>
+                <tr>
+                    <td>Deluxe</td>
+                    <td>
+                        <a href="Deluxe.html">
+                            <img src="Deluxe.jpeg" height="150" width="300" alt="Deluxe Room">
+                        </a>
+                    </td>
+                    <td>Four</td>
+                    <td>2500</td>
+                </tr>
+                <tr>
+                    <td>Mini Suite</td>
+                    <td>
+                        <a href="Minisuite.html">
+                            <img src="Minisuite.jpeg" height="150" width="300" alt="Mini Suite">
+                        </a>
+                    </td>
+                    <td>Two</td>
+                    <td>4000</td>
+                </tr>
+                <tr>
+                    <td>Suite</td>
+                    <td>
+                        <a href="Suite.html">
+                            <img src="Suite.jpeg" height="150" width="300" alt="Suite">
+                        </a>
+                    </td>
+                    <td>Four</td>
+                    <td>7000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <br><hr>
+    <center>
+    <a href="Bookingportal.html">
+    <button type="button">Click Here to Open Booking Portal Now</button></a></center>
+    <div class="footer">
+        <p align="center">&copy; 2026 Hotel RamaKrishna Management System</p>
+    </div>
+</body>
+</html>

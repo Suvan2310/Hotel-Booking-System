@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Us - Hotel RamaKrishna</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+        .nav-bar { text-align: center; background-color: #1a237e; padding: 10px; }
+        .nav-bar a { color: white; margin: 0 15px; text-decoration: none; }
+        .content-wrap { width: 80%; margin: 40px auto; text-align: center; }
+        .about-text { font-size: 18px; color: #333; max-width: 800px; margin: 20px auto; text-align: justify; }
+        h2 { color: #1a237e; }
+        #xml-content {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-left: 5px solid #1a237e;
+            margin-top: 30px;
+        }
+    </style>
+    <script>
+        function loadAboutXML() {
+            var xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    parseAboutData(this);
+                }
+            };
+            xhttp.open("GET", "about_data.xml", true);
+            xhttp.send();
+        }
+        function parseAboutData(xml) {
+            var xmlDoc = xml.responseXML;
+            var missionText = xmlDoc.getElementsByTagName("mission")[0].childNodes[0].nodeValue;
+            document.getElementById("mission-statement").innerHTML = missionText;
+            var values = xmlDoc.getElementsByTagName("item");
+            var listHTML = "<ul>";
+            for (var i = 0; i < values.length; i++) {
+                listHTML += "<li>" + values[i].childNodes[0].nodeValue + "</li>";
+            }
+            listHTML += "</ul>";
+            document.getElementById("values-list").innerHTML = listHTML;
+        }
+        window.onload = loadAboutXML;
+    </script>
+</head>
+<body>
+    <h1 align="center">Hotel RamaKrishna</h1><hr>
+    
+    <div class="nav-bar">
+        <a href="Home.html">Home</a>
+        <a href="Booking.html">Booking</a>
+        <a href="Gallery.html">Gallery</a>
+        <a href="About.html">About Us</a>
+    </div>
+
+    <div class="content-wrap">
+        <h2>Our Heritage</h2>
+        <p class="about-text">
+            Welcome to <b>Hotel RamaKrishna</b>. Located in the heart of the city, we pride ourselves on providing top-tier hospitality for both business and leisure travelers.
+        </p>
+
+        <div id="xml-content">
+            <h2>Our Mission</h2>
+            <p id="mission-statement">Loading mission from XML...</p>
+            
+            <h2>Our Core Values</h2>
+            <div id="values-list" align="left" style="display: inline-block;">
+                Loading values from XML...
+            </div>
+        </div>
+
+        <p><br><a href="Home.html">Return to Home</a></p>
+    </div>
+
+    <div class="footer">
+        <hr>
+        <p align="center">&copy; 2026 Hotel RamaKrishna Management System</p>
+    </div>
+    <p><a href="welcome.php">Logout</a></p>
+</body>
+</html>

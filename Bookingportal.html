@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Portal - Hotel RamaKrishna</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; }
+        table { margin: 0 auto; border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f4f4f4; position: sticky; top: 0; z-index: 10; }
+        .total-row { font-weight: bold; background-color: #eee; }
+        #receipt-container { 
+            max-height: 400px; 
+            overflow-y: auto;
+            width: 80%; 
+            margin: 20px auto; 
+            border: 1px solid #ccc;
+            padding: 10px;
+            background-color: #fafafa;
+        }
+        #receipt-container::-webkit-scrollbar { width: 10px; }
+        #receipt-container::-webkit-scrollbar-thumb { background: #1a237e; border-radius: 5px; }
+        #receipt-container::-webkit-scrollbar-track { background: #f1f1f1; }
+        .json-box { background: #eee; padding: 10px; font-family: monospace; font-size: 12px; margin-top: 10px; }
+    </style>
+    <script type="text/javascript">
+        function booking() {
+            var roomNames = new Array(20);
+            var roomPrices = new Array(20);
+            var count = 0; 
+            var grandTotal = 0;
+            alert("Welcome to Booking portal\n\n1. Standard - 1500\n2. Deluxe - 2500\n3. Mini Suite - 4000\n4. Suite - 7000\n0. Exit & Generate Bill");
+            for (var i = 0; i < 20; i++) {
+                var x = prompt("Enter Room Type (1-4) or 0 to Finish:");
+                if (x === "0" || x === null) break;
+                switch (x) {
+                    case "1": roomNames[i] = "Standard"; roomPrices[i] = 1500; break;
+                    case "2": roomNames[i] = "Deluxe"; roomPrices[i] = 2500; break;
+                    case "3": roomNames[i] = "Mini Suite"; roomPrices[i] = 4000; break;
+                    case "4": roomNames[i] = "Suite"; roomPrices[i] = 7000; break;
+                    default:
+                        alert("Invalid option!");
+                        i--;
+                        continue;
+                }
+                grandTotal += roomPrices[i];
+                count++; 
+            }
+            if (count > 0) {
+                var currentSelectionDate = new Date(); 
+                var bookingRef = "RK-" + Math.floor(Math.random() * 10000);
+                var bookingSummary = {
+                    totalItems: count,
+                    totalPrice: grandTotal,
+                    time: currentSelectionDate.toLocaleString()
+                };
+                var tableHTML = "<h3>Final Invoice</h3>";
+                tableHTML += "<table><thead><tr><th>#</th><th>Room Type</th><th>Price</th></tr></thead><tbody>";
+                var j = 0;
+                while (j < count) {
+                    tableHTML += "<tr><td>"+(j+1)+ "</td><td>" + roomNames[j] + "</td><td>₹" + roomPrices[j] + "</td></tr>";
+                    j++;
+                }
+                tableHTML += "</tbody><tfoot><tr class='total-row'><td colspan='2'>Grand Total</td><td>₹" + grandTotal + "</td></tr></tfoot></table>";
+                tableHTML += "<div class='json-box'><b>JSON Object:</b> " + JSON.stringify(bookingSummary) + "</div>";
+                document.getElementById("receipt-area").innerHTML = tableHTML;
+            } else {
+                document.getElementById("receipt-area").innerHTML = "<p>No rooms were booked.</p>";
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Hotel Management System</h1><hr>
+    <p>Click the button below to start your reservation.</p>
+    <button onclick="booking()">Open Booking Menu</button><hr>
+    
+    <div id="receipt-container">
+        <div id="receipt-area">
+            <p style="color: #888;">Your booking details will appear here.</p>
+        </div>
+    </div>
+    
+    <hr>
+    <a href="Payment.html"><button type="button">Pay Now</button></a>
+</body>
+</html>
